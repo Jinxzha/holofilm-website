@@ -1,0 +1,121 @@
+---
+import Layout from '~/layouts/PageLayout.astro';
+import PageHero from '~/components/widgets/PageHero.astro';
+import Content from '~/components/widgets/Content.astro';
+import CallToAction from '~/components/widgets/CallToAction.astro';
+
+const metadata = {
+  title: 'Transparent LED Display Solutions',
+  description:
+    'Holographic invisible screen solutions for store windows, glass balustrades, commercial atriums, curtain walls, exhibitions and rental stages.',
+};
+const glowBg = `absolute inset-0 bg-[radial-gradient(60%_50%_at_85%_15%,rgb(14_165_233/0.10),transparent_60%),radial-gradient(50%_50%_at_15%_80%,rgb(34_211_238/0.09),transparent_60%)]`;
+---
+
+<Layout metadata={metadata}>
+  <PageHero
+    tagline="Professional solutions"
+    title="Where glass becomes <span class='text-cyan-400'>media</span>."
+    subtitle="A holographic invisible screen adds a live layer of content to the glass a space already has — no wall, no blocking, no rebuild."
+  />
+
+  <Content
+    id="retail"
+    tagline="Solution 01"
+    title="Store Window Displays"
+    items={[
+      { title: 'Ads meet the product', description: 'Brand film and promotions play on the glass while real merchandise stays in view behind it.' },
+      { title: 'Always current', description: 'Change content in real time across one store or a whole chain from a single player.' },
+      { title: 'More eyes, more visits', description: 'A moving window stops foot traffic and lifts brand recall without closing the shopfront.' },
+    ]}
+    image={{ src: '/img/solutions/retail-window.webp', alt: 'Transparent LED screen on a retail store window' }}
+    callToAction={{ text: 'Plan a window project', href: '/contact', variant: 'link' }}
+  >
+    <Fragment slot="bg"><div class={glowBg}></div></Fragment>
+  </Content>
+
+  <Content
+    id="balustrade"
+    tagline="Solution 02"
+    title="Glass Balustrades"
+    isReversed
+    items={[
+      { title: 'Turn barriers into media', description: 'Shopping-centre railings become high-definition promotional surfaces.' },
+      { title: 'Keep the view down', description: 'Shoppers still see the floors below while ads run across the glass.' },
+      { title: 'Extra tenant exposure', description: 'Create new advertising inventory in a space that used to be empty.' },
+    ]}
+    image={{ src: '/img/solutions/glass-balustrade.webp', alt: 'Transparent LED display on a glass balustrade' }}
+    callToAction={{ text: 'Discuss a balustrade', href: '/contact', variant: 'link' }}
+  >
+    <Fragment slot="bg"><div class={glowBg}></div></Fragment>
+  </Content>
+
+  <Content
+    id="atrium"
+    tagline="Solution 03"
+    title="Commercial Atriums"
+    items={[
+      { title: 'A visual landmark', description: 'A large, bright screen that becomes the focal point of a mall atrium.' },
+      { title: 'Change with the season', description: 'Refresh the space for campaigns, holidays and events without touching the architecture.' },
+      { title: 'Open and light', description: 'Transparency keeps the atrium airy instead of walling it off with a display.' },
+    ]}
+    image={{ src: '/img/solutions/commercial-atrium.webp', alt: 'Transparent LED screen in a commercial atrium' }}
+    callToAction={{ text: 'Enquire about atriums', href: '/contact', variant: 'link' }}
+  >
+    <Fragment slot="bg"><div class={glowBg}></div></Fragment>
+  </Content>
+
+  <Content
+    id="curtain-wall"
+    tagline="Solution 04"
+    title="Glass Curtain Walls"
+    isReversed
+    items={[
+      { title: 'A digital identity', description: 'Give a building a media façade while natural light still reaches every floor.' },
+      { title: 'Day and night impact', description: 'Vivid by daylight, a city landmark after dark.' },
+      { title: 'Architecture stays intact', description: 'The screen sits on the glass, preserving the original design language.' },
+    ]}
+    image={{ src: '/img/solutions/glass-curtain-wall.webp', alt: 'Transparent LED screen on a glass curtain wall' }}
+    callToAction={{ text: 'Talk about a façade', href: '/contact', variant: 'link' }}
+  >
+    <Fragment slot="bg"><div class={glowBg}></div></Fragment>
+  </Content>
+
+  <Content
+    id="exhibition"
+    tagline="Solution 05"
+    title="Exhibitions & Showrooms"
+    items={[
+      { title: 'Story over glass', description: 'Layer product, information and motion onto exhibits without a solid panel in the way.' },
+      { title: 'Immersive and futuristic', description: 'High-resolution visuals wrap the artefact and draw visitors closer.' },
+      { title: 'Built for museums', description: 'Quiet, slim and respectful of the space around heritage objects.' },
+    ]}
+    image={{ src: '/img/solutions/exhibition.webp', alt: 'Transparent LED screen in an exhibition showroom' }}
+    callToAction={{ text: 'Plan an exhibition', href: '/contact', variant: 'link' }}
+  >
+    <Fragment slot="bg"><div class={glowBg}></div></Fragment>
+  </Content>
+
+  <Content
+    id="rental"
+    tagline="Solution 06"
+    title="Rental & Staging"
+    isReversed
+    items={[
+      { title: 'Visuals that float', description: 'Backgrounds and effects blend into the performance instead of sitting behind it.' },
+      { title: 'Fast changeovers', description: 'Rental cabinets lock together and break down quickly for touring schedules.' },
+      { title: 'Creative freedom', description: 'Real-time content and open sightlines give designers a new stage canvas.' },
+    ]}
+    image={{ src: '/img/solutions/rental-staging.webp', alt: 'Transparent LED screen used on a rental stage' }}
+    callToAction={{ text: 'Book a rental screen', href: '/contact', variant: 'link' }}
+  >
+    <Fragment slot="bg"><div class={glowBg}></div></Fragment>
+  </Content>
+
+  <CallToAction
+    actions={[{ variant: 'primary', text: 'Describe your space', href: '/contact', icon: 'tabler:arrow-right' }]}
+  >
+    <Fragment slot="title">Have a different surface in mind?</Fragment>
+    <Fragment slot="subtitle">Tell us what the glass looks like. Our team will propose a transparent solution around it.</Fragment>
+  </CallToAction>
+</Layout>

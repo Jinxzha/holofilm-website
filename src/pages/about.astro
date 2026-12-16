@@ -1,0 +1,77 @@
+﻿---
+import Layout from '~/layouts/PageLayout.astro';
+import PageHero from '~/components/widgets/PageHero.astro';
+import Stats from '~/components/widgets/Stats.astro';
+import Content from '~/components/widgets/Content.astro';
+import Features from '~/components/widgets/Features.astro';
+import CallToAction from '~/components/widgets/CallToAction.astro';
+
+const metadata = {
+  title: 'About HOLOFILM',
+  description:
+    'HOLOFILM is a transparent LED screen manufacturer running an end-to-end chain from IC design to automated production of holographic invisible displays.',
+};
+const glowBg = `absolute inset-0 bg-[radial-gradient(60%_50%_at_15%_15%,rgb(14_165_233/0.10),transparent_60%),radial-gradient(50%_50%_at_85%_80%,rgb(34_211_238/0.09),transparent_60%)]`;
+---
+
+<Layout metadata={metadata}>
+  <PageHero
+    tagline="About us"
+    title="The company behind the <span class='text-cyan-400'>invisible screen</span>."
+    subtitle="HOLOFILM runs an integrated, end-to-end production chain — from IC design to the finished transparent LED screen — and is one of the few fully automated manufacturers in the industry."
+  />
+
+  <Stats
+    countUp
+    tagline="By the numbers"
+    title="Scale you can audit"
+    stats={[
+      { title: 'm² production base', amount: '12,000' },
+      { title: 'Years in LED', amount: '12' },
+      { title: 'Core patents', amount: '300' },
+      { title: 'Chips shipped', amount: '4B' },
+    ]}
+  >
+    <Fragment slot="bg"><div class={glowBg}></div></Fragment>
+  </Stats>
+
+  <Content
+    tagline="What we do"
+    title="From a microchip to a glass wall"
+    items={[
+      { title: 'We design the chip', description: 'Our R&D team brings 20 years of chip-design experience and helped set industry standards.' },
+      { title: 'We build the screen', description: 'A fully automated line takes the IC, the substrate and the LED and turns them into a finished panel.' },
+      { title: 'We ship worldwide', description: 'Solutions installed in retail, architecture, museums and stages across global markets.' },
+    ]}
+    image={{ src: '/img/factory/line2.webp', alt: 'Automated transparent LED screen production line' }}
+  >
+    <Fragment slot="content">
+      Owning the whole chain is how we keep transparency, brightness and colour consistent from one panel to the next.
+    </Fragment>
+    <Fragment slot="bg"><div class={glowBg}></div></Fragment>
+  </Content>
+
+  <Features
+    id="factory"
+    tagline="Why HOLOFILM"
+    title="Innovation, built in"
+    columns={3}
+    items={[
+      { title: '100+ core patents', description: 'A deep patent portfolio backs the technology in every panel we ship.', icon: 'tabler:certificate' },
+      { title: 'Fully automated', description: 'Automation keeps yield high and unit cost predictable as projects scale.', icon: 'tabler:robot' },
+      { title: 'Global certifications', description: 'More than 50 certifications and tests for LED display markets around the world.', icon: 'tabler:shield-check' },
+      { title: 'Chip-level control', description: 'Independent IC design means the display is tuned at the silicon, not bolted together.', icon: 'tabler:cpu' },
+      { title: 'Engineering support', description: 'Our team specs pitch, brightness and structure around the actual glass on site.', icon: 'tabler:tools' },
+      { title: 'Long-term supply', description: 'A European warehouse and stable production keep lead times and spares reliable.', icon: 'tabler:world' },
+    ]}
+  >
+    <Fragment slot="bg"><div class={glowBg}></div></Fragment>
+  </Features>
+
+  <CallToAction
+    actions={[{ variant: 'primary', text: 'Talk to our team', href: '/contact', icon: 'tabler:arrow-right' }]}
+  >
+    <Fragment slot="title">Engineering is on your side.</Fragment>
+    <Fragment slot="subtitle">Bring the drawing, the photo or just an idea. We will work out the transparent display that fits.</Fragment>
+  </CallToAction>
+</Layout>

@@ -1,0 +1,44 @@
+﻿site:
+  name: HOLOFILM
+  site: 'https://jx-website.go.altare.global'
+  base: '/'
+  trailingSlash: false
+
+  googleSiteVerificationId: ''
+
+# Default SEO metadata
+metadata:
+  title:
+    default: HOLOFILM — Holographic Invisible LED Screens
+    template: '%s — HOLOFILM'
+  description: "HOLOFILM designs and manufactures holographic invisible LED screens with 92–97% transparency, 5,000 nits brightness and in-house LED chip technology for retail, architecture, exhibition and stage."
+  robots:
+    index: true
+    follow: true
+  openGraph:
+    site_name: HOLOFILM
+    images:
+      - url: '~/assets/images/default.png'
+        width: 1200
+        height: 628
+    type: website
+  twitter:
+    handle: '@holofilm'
+    site: '@holofilm'
+    cardType: summary_large_image
+
+i18n:
+  language: en
+  textDirection: ltr
+
+apps:
+  blog:
+    isEnabled: false
+
+analytics:
+  vendors:
+    googleAnalytics:
+      id: null
+
+ui:
+  theme: 'dark:only'

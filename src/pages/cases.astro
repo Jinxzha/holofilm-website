@@ -1,0 +1,85 @@
+﻿---
+import Layout from '~/layouts/PageLayout.astro';
+import PageHero from '~/components/widgets/PageHero.astro';
+import Projects from '~/components/widgets/Projects.astro';
+import Gallery from '~/components/widgets/Gallery.astro';
+import CallToAction from '~/components/widgets/CallToAction.astro';
+
+const metadata = {
+  title: 'Project Cases',
+  description: 'Transparent LED screen projects by HOLOFILM: showrooms, glass doors, museums, retail flagships and media centres.',
+};
+const glowBg = `absolute inset-0 bg-[radial-gradient(60%_50%_at_15%_15%,rgb(14_165_233/0.10),transparent_60%),radial-gradient(50%_50%_at_85%_80%,rgb(34_211_238/0.09),transparent_60%)]`;
+---
+
+<Layout metadata={metadata}>
+  <PageHero
+    tagline="Project cases"
+    title="Installed, lit, and <span class='text-cyan-400'>running</span>."
+    subtitle="Retail flagships, museums, banks and media spaces where the glass had to stay glass — and still became the main attraction."
+  />
+
+  <Projects
+    columns={3}
+    items={[
+      {
+        title: 'Enterprise exhibition hall',
+        description: 'A curved transparent screen carries product film across a full showroom wall.',
+        image: { src: '/img/cases/showroom-curved.webp', alt: 'Curved transparent LED screen in an enterprise showroom' },
+        tags: ['Exhibition', 'Showroom'],
+      },
+      {
+        title: 'Automatic glass door display',
+        description: 'Content that appears on the doorway and clears as the door opens.',
+        image: { src: '/img/cases/glass-door-clean.webp', alt: 'Transparent LED display on an automatic glass door' },
+        tags: ['Retail', 'Glass door'],
+      },
+      {
+        title: 'Shuangdun Site Museum',
+        description: 'Heritage storytelling layered over artefacts through an invisible display, in Bengbu.',
+        image: { src: '/img/cases/museum.webp', alt: 'Transparent LED screen at Shuangdun Site Museum' },
+        tags: ['Museum', 'Culture'],
+      },
+      {
+        title: 'Retail window flagship',
+        description: 'A shopfront that runs full-colour campaigns without hiding the collection inside.',
+        image: { src: '/img/solutions/retail-window.webp', alt: 'Transparent LED screen on a retail window' },
+        tags: ['Retail', 'Window'],
+      },
+      {
+        title: 'Curtain wall media façade',
+        description: 'A building façade turned into a live display while daylight still passes through.',
+        image: { src: '/img/solutions/glass-curtain-wall.webp', alt: 'Transparent LED screen on a glass curtain wall' },
+        tags: ['Architecture', 'Facade'],
+      },
+      {
+        title: 'Commercial atrium landmark',
+        description: 'A large transparent screen that anchors the mall and changes with every campaign.',
+        image: { src: '/img/solutions/commercial-atrium.webp', alt: 'Transparent LED screen in a commercial atrium' },
+        tags: ['Retail', 'Atrium'],
+      },
+    ]}
+  >
+    <Fragment slot="bg"><div class={glowBg}></div></Fragment>
+  </Projects>
+
+  <Gallery
+    tagline="On location"
+    title="More from the field"
+    columns={3}
+    images={[
+      { src: '/img/news/apec.webp', alt: 'HOLOFILM screens at the APEC 2026 news centre' },
+      { src: '/img/news/award.webp', alt: 'HOLOFILM Qilin Star recognition' },
+      { src: '/img/factory/line2.webp', alt: 'Automated LED production line' },
+    ]}
+  >
+    <Fragment slot="bg"><div class={glowBg}></div></Fragment>
+  </Gallery>
+
+  <CallToAction
+    actions={[{ variant: 'primary', text: 'Start a project with us', href: '/contact', icon: 'tabler:arrow-right' }]}
+  >
+    <Fragment slot="title">Your site could be next.</Fragment>
+    <Fragment slot="subtitle">Share the location and the glass. We will show you what is possible.</Fragment>
+  </CallToAction>
+</Layout>

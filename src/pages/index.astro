@@ -1,0 +1,306 @@
+﻿---
+import Layout from '~/layouts/PageLayout.astro';
+
+import NeonHero from '~/components/widgets/NeonHero.astro';
+import Stats from '~/components/widgets/Stats.astro';
+import Features from '~/components/widgets/Features.astro';
+import Features2 from '~/components/widgets/Features2.astro';
+import Content from '~/components/widgets/Content.astro';
+import Projects from '~/components/widgets/Projects.astro';
+import Brands from '~/components/widgets/Brands.astro';
+import Gallery from '~/components/widgets/Gallery.astro';
+import CallToAction from '~/components/widgets/CallToAction.astro';
+import StructuredData from '~/components/common/StructuredData.astro';
+import { SITE, METADATA, I18N } from 'astrowind:config';
+import favIconSvg from '~/assets/favicons/favicon.svg';
+
+const metadata = {
+  title: 'HOLOFILM — Holographic Invisible LED Screens',
+  description:
+    'HOLOFILM designs and manufactures holographic invisible LED screens with 92–97% transparency, 5,000 nits brightness and in-house LED chip technology.',
+};
+
+const organizationId = `${SITE?.site}/#organization`;
+const structuredData = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'WebSite',
+    '@id': `${SITE?.site}/#website`,
+    name: SITE?.name,
+    url: SITE?.site,
+    inLanguage: I18N?.language,
+    publisher: { '@id': organizationId },
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Organization',
+    '@id': organizationId,
+    name: SITE?.name,
+    url: SITE?.site,
+    logo: new URL(favIconSvg.src, SITE?.site).toString(),
+    description:
+      'Manufacturer of holographic invisible LED screens and transparent LED display solutions.',
+  },
+];
+
+const glowBg = `absolute inset-0 bg-[radial-gradient(60%_50%_at_20%_10%,rgb(14_165_233/0.12),transparent_60%),radial-gradient(50%_50%_at_85%_80%,rgb(34_211_238/0.10),transparent_60%)]`;
+---
+
+<Layout metadata={metadata}>
+  <StructuredData slot="head" schema={structuredData} />
+
+  <NeonHero />
+
+  <!-- Strength figures -->
+  <Stats
+    id="strength"
+    countUp
+    tagline="Built at scale"
+    title="One factory, from microchip to finished screen"
+    subtitle="Few transparent display makers control the whole chain. We design the IC, automate the line, and ship the panels."
+    stats={[
+      { title: 'm² production base', amount: '12,000' },
+      { title: 'Years in LED', amount: '12' },
+      { title: 'Core patents', amount: '300' },
+      { title: 'Chips shipped', amount: '4B' },
+    ]}
+    classes={{ container: '!py-14 md:!py-20' }}
+  >
+    <Fragment slot="bg"><div class={glowBg}></div></Fragment>
+  </Stats>
+
+  <!-- Core product series -->
+  <Features2
+    id="products"
+    tagline="Core products"
+    title="Five series, one invisible canvas"
+    subtitle="From an all-in-one screen to a hanging module — pick the form factor, keep the transparency."
+    items={[
+      {
+        title: 'A Series · All-in-One',
+        description: 'A complete transparent LED screen, ready to mount and play out of the box.',
+        icon: 'tabler:device-desktop',
+        href: '/products#a-series',
+        image: { src: '/img/products/a-series.webp', alt: 'A Series all-in-one LED screen' },
+      },
+      {
+        title: 'M Series · LED Panels',
+        description: 'Ultra-transparent panels for glass walls and large architectural surfaces.',
+        icon: 'tabler:layout-grid',
+        href: '/products#m-series',
+        image: { src: '/img/products/m-series.webp', alt: 'M Series transparent LED panel' },
+      },
+      {
+        title: 'P Series · LED Poster',
+        description: 'A slim standing poster that reads like signage and moves like media.',
+        icon: 'tabler:device-ipad',
+        href: '/products#p-series',
+        image: { src: '/img/products/p-series.webp', alt: 'P Series LED poster' },
+      },
+      {
+        title: 'F Series · Hanging Screen',
+        description: 'Suspended transparent displays that float content in open space.',
+        icon: 'tabler:arrows-up-down',
+        href: '/products#f-series',
+        image: { src: '/img/products/f-series.webp', alt: 'F Series hanging LED screen' },
+      },
+      {
+        title: 'S Series · Cabinet',
+        description: 'Rental-grade cabinets for stages, tours and fast-change installations.',
+        icon: 'tabler:box-multiple',
+        href: '/products#s-series',
+        image: { src: '/img/products/s-series.webp', alt: 'S Series LED screen cabinet' },
+      },
+    ]}
+  >
+    <Fragment slot="bg"><div class={glowBg}></div></Fragment>
+  </Features2>
+
+  <!-- Why HOLOFILM / advantages -->
+  <Features
+    id="why"
+    tagline="Why HOLOFILM"
+    title="Clarity you can measure"
+    subtitle="Every specification serves the same goal: a screen people notice, through a window people still see."
+    columns={3}
+    items={[
+      {
+        title: 'Up to 97% transparency',
+        description: 'Light passes through. Keep daylight, sightlines and the storefront interior exactly as they were.',
+        icon: 'tabler:eye',
+      },
+      {
+        title: '5,000 nits peak brightness',
+        description: 'Hold a vivid image even in direct sun on a glass façade or a bright retail window.',
+        icon: 'tabler:sun',
+      },
+      {
+        title: '16-bit full colour',
+        description: 'Smooth gradations and deep blacks, driven by our own LED chip and constant-current IC.',
+        icon: 'tabler:palette',
+      },
+      {
+        title: 'Custom cabinet sizes',
+        description: 'Cabinet geometry and pixel pitch built around the glass, not the other way around.',
+        icon: 'tabler:ruler',
+      },
+      {
+        title: 'Slim, light structure',
+        description: 'A low-profile frame that mounts on existing glass with minimal structural load.',
+        icon: 'tabler:layers-linked',
+      },
+      {
+        title: 'Automated production',
+        description: 'In-house IC design and fully automated lines keep consistency high across every batch.',
+        icon: 'tabler:robot',
+      },
+    ]}
+  >
+    <Fragment slot="bg"><div class={glowBg}></div></Fragment>
+  </Features>
+
+  <!-- Holographic explanation -->
+  <Content
+    id="technology"
+    tagline="The technology"
+    title="Holographic invisible screen"
+    isReversed
+    items={[
+      { title: '92–97% see-through', description: 'Fine-pitch LEDs sit on a transparent substrate, leaving the glass almost untouched.' },
+      { title: 'High definition, full colour', description: 'Independent LED chip design delivers 16-bit colour and stable, flicker-free output.' },
+      { title: 'Suspended mounting', description: 'Cables and slim frames let the display appear to float in front of the glass.' },
+    ]}
+    image={{ src: '/img/solutions/retail-window.webp', alt: 'A transparent LED display on a retail window blending video with the interior' }}
+  >
+    <Fragment slot="content">
+      A display that sells the product behind it. Video, brand film and product highlights play on the glass while
+      people inside stay visible — the window keeps doing its job.
+    </Fragment>
+    <Fragment slot="bg"><div class={glowBg}></div></Fragment>
+  </Content>
+
+  <!-- Solutions -->
+  <Content
+    id="solutions"
+    tagline="Where it fits"
+    title="Six ways glass becomes media"
+    isAfterContent
+    items={[
+      { title: 'Store windows', description: 'Turn a shopfront into a live campaign without losing the view of the merchandise.' },
+      { title: 'Glass balustrades', description: 'Make mall railings work for tenants with ads that never block the floor below.' },
+      { title: 'Commercial atriums', description: 'A landmark screen that changes with seasons, events and campaigns.' },
+      { title: 'Glass curtain walls', description: 'Give a building a digital identity while daylight still pours in.' },
+      { title: 'Exhibitions & museums', description: 'Layer story and motion onto artefacts without a solid panel in the way.' },
+      { title: 'Rental & staging', description: 'Floating visuals that fold into a performance instead of sitting behind it.' },
+    ]}
+    image={{ src: '/img/solutions/glass-balustrade.webp', alt: 'Transparent LED screen integrated into a glass balustrade' }}
+    callToAction={{ text: 'See all solutions', href: '/solutions', variant: 'link' }}
+  >
+    <Fragment slot="bg"><div class={glowBg}></div></Fragment>
+  </Content>
+
+  <!-- Projects -->
+  <Projects
+    id="cases"
+    tagline="Project cases"
+    title="Installed, lit, and running"
+    subtitle="Retail flagships, museums and media spaces where the glass had to stay glass."
+    columns={3}
+    items={[
+      {
+        title: 'Enterprise showroom · Curved wall',
+        description: 'A seamless curved transparent screen that carries product film across a full exhibition wall.',
+        image: { src: '/img/cases/showroom-curved.webp', alt: 'Curved transparent LED screen in an enterprise showroom' },
+        tags: ['Exhibition', 'Showroom'],
+      },
+      {
+        title: 'Automatic glass door display',
+        description: 'Content that appears on the doorway itself and clears the moment the door opens.',
+        image: { src: '/img/cases/glass-door-clean.webp', alt: 'Transparent LED display on an automatic glass door' },
+        tags: ['Retail', 'Glass door'],
+      },
+      {
+        title: 'Shuangdun Site Museum, Bengbu',
+        description: 'Heritage storytelling layered over artefacts through an invisible display.',
+        image: { src: '/img/cases/museum.webp', alt: 'Transparent LED screen at Shuangdun Site Museum' },
+        tags: ['Museum', 'Culture'],
+      },
+    ]}
+    callToAction={{ text: 'Browse more cases', href: '/cases', variant: 'primary' }}
+  >
+    <Fragment slot="bg"><div class={glowBg}></div></Fragment>
+  </Projects>
+
+  <!-- Manufacturing base -->
+  <Content
+    id="factory"
+    tagline="Manufacturing base"
+    title="12,000 m² of automated production"
+    isAfterContent
+    items={[
+      { title: 'End-to-end chain', description: 'From IC design and chip fabrication to finished transparent screen, under one roof.' },
+      { title: '20-year chip team', description: 'The R&D group has two decades of chip design experience and helped set industry standards.' },
+      { title: '100+ core patents', description: 'Continuous innovation keeps the products ahead on brightness, transparency and reliability.' },
+    ]}
+    image={{ src: '/img/factory/line1.webp', alt: 'Automated LED screen production line at the HOLOFILM factory' }}
+  >
+    <Fragment slot="content">
+      We are one of the few manufacturers in the industry running a fully automated process from chip to screen.
+    </Fragment>
+    <Fragment slot="bg"><div class={glowBg}></div></Fragment>
+  </Content>
+
+  <!-- Clients -->
+  <Brands
+    id="clients"
+    tagline="Trusted on glass worldwide"
+    title="Brands that went transparent"
+    variant="marquee"
+    boxed={true}
+    images={[
+      { src: '/img/clients/porsche.webp', alt: 'Porsche' },
+      { src: '/img/clients/bmw.webp', alt: 'BMW' },
+      { src: '/img/clients/panasonic.webp', alt: 'Panasonic' },
+      { src: '/img/clients/adidas.webp', alt: 'Adidas' },
+      { src: '/img/clients/tissot.webp', alt: 'Tissot' },
+      { src: '/img/clients/emirates.webp', alt: 'Emirates' },
+      { src: '/img/clients/hugoboss.webp', alt: 'Hugo Boss' },
+      { src: '/img/clients/shiseido.webp', alt: 'Shiseido' },
+      { src: '/img/clients/givenchy.webp', alt: 'Givenchy' },
+      { src: '/img/clients/bmo.webp', alt: 'BMO' },
+    ]}
+  >
+    <Fragment slot="bg"><div class={glowBg}></div></Fragment>
+  </Brands>
+
+  <!-- News / gallery strip -->
+  <Gallery
+    id="news"
+    tagline="Latest"
+    title="HOLOFILM in the field"
+    columns={3}
+    images={[
+      { src: '/img/news/apec.webp', alt: 'HOLOFILM holographic invisible screens at the APEC 2026 news centre' },
+      { src: '/img/factory/line2.webp', alt: 'HOLOFILM recognised as a Qilin Star in Shenzhen' },
+      { src: '/img/factory/line3.webp', alt: 'A HOLOFILM automated production line' },
+    ]}
+  >
+    <Fragment slot="bg"><div class={glowBg}></div></Fragment>
+  </Gallery>
+
+  <CallToAction
+    actions={[
+      { variant: 'primary', text: 'Start your project', href: '/contact', icon: 'tabler:arrow-right' },
+    ]}
+  >
+    <Fragment slot="title">
+      Put your brand on the glass.
+    </Fragment>
+    <Fragment slot="subtitle">
+      Tell us the surface, the size and the goal. We will spec the right series and send a quote.
+    </Fragment>
+    <Fragment slot="bg">
+      <div class="absolute inset-0 bg-[radial-gradient(60%_80%_at_50%_120%,rgb(14_165_233/0.35),transparent_70%)]"></div>
+    </Fragment>
+  </CallToAction>
+</Layout>

@@ -1,0 +1,49 @@
+﻿---
+// HOLOFILM design tokens — electric cyan / blue holographic tech theme.
+// Font family is provided by Astro's native Fonts API (see `fonts` in
+// astro.config.ts and <Font /> in Layout.astro), exposed as `--font-inter`.
+---
+
+<style is:inline>
+  :root {
+    --aw-font-sans: var(--font-inter);
+    --aw-font-serif: var(--font-inter);
+    --aw-font-heading: var(--font-inter);
+
+    --aw-color-primary: rgb(34 211 238);
+    --aw-color-secondary: rgb(14 165 233);
+    --aw-color-accent: rgb(56 189 248);
+
+    --aw-color-text-heading: rgb(241 245 249);
+    --aw-color-text-default: rgb(203 213 225);
+    --aw-color-text-muted: rgb(148 163 184);
+    --aw-color-bg-page: rgb(7 11 22);
+
+    --aw-color-bg-page-dark: rgb(7 11 22);
+
+    ::selection {
+      background-color: rgb(34 211 238 / 0.35);
+      color: #fff;
+    }
+  }
+
+  .dark {
+    --aw-font-sans: var(--font-inter);
+    --aw-font-serif: var(--font-inter);
+    --aw-font-heading: var(--font-inter);
+
+    --aw-color-primary: rgb(34 211 238);
+    --aw-color-secondary: rgb(14 165 233);
+    --aw-color-accent: rgb(56 189 248);
+
+    --aw-color-text-heading: rgb(248 250 252);
+    --aw-color-text-default: rgb(203 213 225);
+    --aw-color-text-muted: rgb(148 163 184);
+    --aw-color-bg-page: rgb(7 11 22);
+
+    ::selection {
+      background-color: rgb(34 211 238 / 0.35);
+      color: #fff;
+    }
+  }
+</style>

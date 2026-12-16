@@ -1,0 +1,186 @@
+﻿---
+import Image from '~/components/common/Image.astro';
+
+const {
+  image,
+  id,
+} = Astro.props;
+---
+
+<section class="hv-hero relative overflow-hidden" id={id}>
+  <!-- animated grid + glow background -->
+  <div class="hv-grid" aria-hidden="true"></div>
+  <div class="hv-glow" aria-hidden="true"></div>
+  <div class="hv-glow-2" aria-hidden="true"></div>
+
+  <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="grid lg:grid-cols-2 gap-10 lg:gap-16 items-center py-16 md:py-24 lg:py-28">
+      <div class="relative z-10 text-center lg:text-left">
+        <span class="hv-badge inline-flex items-center gap-2 mb-6">
+          <span class="hv-dot"></span>
+          Up to 97% Transparent · 5,000 nits
+        </span>
+
+        <h1 class="hv-title font-heading font-bold tracking-tight text-white">
+          The screen you can
+          <span class="hv-gradient">see right through</span>
+        </h1>
+
+        <p class="mt-6 text-lg md:text-xl text-slate-300 max-w-xl mx-auto lg:mx-0 leading-relaxed">
+          HOLOFILM builds holographic invisible LED displays that turn ordinary glass into
+          live, full-colour advertising — while keeping the view on the other side.
+        </p>
+
+        <div class="mt-9 flex flex-col sm:flex-row gap-4 justify-center lg:justify-start">
+          <a href="#products" class="hv-btn hv-btn-primary">
+            Explore the series
+            <svg viewBox="0 0 20 20" class="w-4 h-4" fill="currentColor" aria-hidden="true"><path d="M10.7 3.3a1 1 0 0 0-1.4 1.4l4.3 4.3H3a1 1 0 1 0 0 2h10.6l-4.3 4.3a1 1 0 0 0 1.4 1.4l6-6a1 1 0 0 0 0-1.4l-6-6Z"/></svg>
+          </a>
+          <a href="/contact" class="hv-btn hv-btn-ghost">Get a project quote</a>
+        </div>
+
+        <dl class="mt-12 grid grid-cols-3 gap-4 max-w-lg mx-auto lg:mx-0 border-t border-white/10 pt-6">
+          <div>
+            <dt class="text-2xl md:text-3xl font-bold text-cyan-400">97%</dt>
+            <dd class="mt-1 text-xs uppercase tracking-widest text-slate-400">Transparency</dd>
+          </div>
+          <div>
+            <dt class="text-2xl md:text-3xl font-bold text-cyan-400">5,000</dt>
+            <dd class="mt-1 text-xs uppercase tracking-widest text-slate-400">Nits brightness</dd>
+          </div>
+          <div>
+            <dt class="text-2xl md:text-3xl font-bold text-cyan-400">16-bit</dt>
+            <dd class="mt-1 text-xs uppercase tracking-widest text-slate-400">Colour depth</dd>
+          </div>
+        </dl>
+      </div>
+
+      <div class="relative z-10">
+        <div class="hv-frame">
+          <div class="hv-frame-inner">
+            <Image
+              src="/img/solutions/exhibition.webp"
+              alt="Transparent LED screens showing a waterfall of light in an exhibition space"
+              width={900}
+              height={1100}
+              format="webp"
+              class="w-full h-full object-cover rounded-xl"
+              loading="eager"
+              fetchpriority="high"
+            />
+            <div class="hv-scan" aria-hidden="true"></div>
+          </div>
+          <div class="hv-frame-tag">
+            <span class="hv-dot"></span>
+            M-Series · Transparent display, live
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="hv-scroll" aria-hidden="true">
+    <span>SCROLL TO EXPLORE</span>
+    <span class="hv-scroll-line"></span>
+  </div>
+</section>
+
+<style>
+  .hv-hero {
+    background: radial-gradient(ellipse 80% 60% at 70% 30%, #0b2a44 0%, #070b16 60%), #070b16;
+    padding-bottom: 3rem;
+  }
+  .hv-grid {
+    position: absolute; inset: 0;
+    background-image:
+      linear-gradient(rgba(34,211,238,.07) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(34,211,238,.07) 1px, transparent 1px);
+    background-size: 56px 56px;
+    mask-image: radial-gradient(ellipse 70% 70% at 60% 40%, black, transparent 80%);
+    animation: hv-grid-pan 18s linear infinite;
+  }
+  @keyframes hv-grid-pan { to { background-position: 56px 56px; } }
+  .hv-glow {
+    position: absolute; width: 40rem; height: 40rem; border-radius: 50%;
+    top: -14rem; left: -10rem;
+    background: radial-gradient(circle, rgba(14,165,233,.22), transparent 65%);
+    filter: blur(20px);
+  }
+  .hv-glow-2 {
+    position: absolute; width: 32rem; height: 32rem; border-radius: 50%;
+    bottom: -12rem; right: -6rem;
+    background: radial-gradient(circle, rgba(34,211,238,.18), transparent 65%);
+    filter: blur(20px);
+  }
+  .hv-badge {
+    padding: .5rem 1rem; border-radius: 9999px;
+    border: 1px solid rgba(34,211,238,.35);
+    background: rgba(34,211,238,.08);
+    color: #a5f3fc; font-size: .8rem; font-weight: 600;
+    letter-spacing: .04em;
+  }
+  .hv-dot {
+    width: 8px; height: 8px; border-radius: 50%; background: #22d3ee;
+    box-shadow: 0 0 12px #22d3ee; display: inline-block;
+    animation: hv-pulse 2s ease-in-out infinite;
+  }
+  @keyframes hv-pulse { 50% { opacity: .4; box-shadow: 0 0 4px #22d3ee; } }
+  .hv-title { font-size: clamp(2.6rem, 6vw, 4.6rem); line-height: 1.06; letter-spacing: -.03em; }
+  .hv-gradient {
+    display: block;
+    background: linear-gradient(100deg, #67e8f9, #38bdf8 45%, #818cf8);
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+  }
+  .hv-btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: .6rem;
+    padding: .9rem 1.6rem; border-radius: .7rem; font-weight: 600; font-size: 1rem;
+    transition: transform .18s ease, box-shadow .18s ease, background .18s ease;
+  }
+  .hv-btn-primary {
+    color: #04121c;
+    background: linear-gradient(100deg, #67e8f9, #22d3ee);
+    box-shadow: 0 8px 30px -8px rgba(34,211,238,.6);
+  }
+  .hv-btn-primary:hover { transform: translateY(-2px); box-shadow: 0 14px 36px -8px rgba(34,211,238,.75); }
+  .hv-btn-primary:active { transform: translateY(0); }
+  .hv-btn-ghost {
+    color: #e2e8f0; border: 1px solid rgba(148,163,184,.35); background: rgba(255,255,255,.03);
+  }
+  .hv-btn-ghost:hover { transform: translateY(-2px); border-color: rgba(34,211,238,.6); background: rgba(34,211,238,.06); }
+  .hv-frame {
+    position: relative; border-radius: 1rem; padding: 10px;
+    background: linear-gradient(140deg, rgba(34,211,238,.5), rgba(14,165,233,.15) 40%, rgba(129,140,248,.35));
+    box-shadow: 0 30px 80px -30px rgba(14,165,233,.5);
+    animation: hv-float 7s ease-in-out infinite;
+  }
+  @keyframes hv-float { 50% { transform: translateY(-10px); } }
+  .hv-frame-inner { position: relative; overflow: hidden; border-radius: .6rem; aspect-ratio: 4/5; background: #0b1420; }
+  .hv-scan {
+    position: absolute; left: 0; right: 0; height: 30%;
+    top: -30%; background: linear-gradient(to bottom, transparent, rgba(34,211,238,.16), transparent);
+    animation: hv-scan 5s linear infinite;
+  }
+  @keyframes hv-scan { to { top: 110%; } }
+  .hv-frame-tag {
+    position: absolute; bottom: 26px; left: 26px;
+    display: inline-flex; align-items: center; gap: .5rem;
+    padding: .5rem .85rem; border-radius: .5rem; font-size: .78rem;
+    color: #e0f2fe; background: rgba(7,11,22,.75);
+    border: 1px solid rgba(34,211,238,.3); backdrop-filter: blur(8px);
+  }
+  .hv-scroll {
+    display: flex; align-items: center; gap: .75rem;
+    justify-content: center; color: #64748b; font-size: .68rem;
+    letter-spacing: .25em; font-weight: 600; padding-bottom: 1rem;
+  }
+  .hv-scroll-line { width: 46px; height: 1px; background: linear-gradient(90deg, #22d3ee, transparent); }
+  @media (max-width: 767px) {
+    .hv-title { font-size: 2.6rem; }
+    .hv-frame-inner { aspect-ratio: 5/4; }
+    .hv-scroll { display: none; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .hv-grid, .hv-dot, .hv-frame, .hv-scan { animation: none !important; }
+    .hv-scan { display: none; }
+  }
+</style>

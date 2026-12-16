@@ -1,0 +1,89 @@
+﻿---
+import Layout from '~/layouts/PageLayout.astro';
+import PageHero from '~/components/widgets/PageHero.astro';
+import Projects from '~/components/widgets/Projects.astro';
+import Brands from '~/components/widgets/Brands.astro';
+import CallToAction from '~/components/widgets/CallToAction.astro';
+
+const metadata = {
+  title: 'News & Events',
+  description: 'HOLOFILM news: APEC 2026, industry awards, global exhibitions and transparent display certifications.',
+};
+const glowBg = `absolute inset-0 bg-[radial-gradient(60%_50%_at_80%_15%,rgb(14_165_233/0.10),transparent_60%),radial-gradient(50%_50%_at_20%_80%,rgb(34_211_238/0.09),transparent_60%)]`;
+---
+
+<Layout metadata={metadata}>
+  <PageHero
+    tagline="News & events"
+    title="HOLOFILM, <span class='text-cyan-400'>in the field</span>."
+    subtitle="Product launches, trade shows, awards and the projects putting holographic invisible screens in front of the world."
+  />
+
+  <Projects
+    columns={3}
+    items={[
+      {
+        title: 'HOLOFILM at the APEC 2026 News Centre',
+        description: 'Holographic invisible screens installed in the APEC 2026 news centre.',
+        image: { src: '/img/news/apec.webp', alt: 'HOLOFILM screens at the APEC 2026 news centre' },
+        tags: ['News', 'APEC 2026'],
+      },
+      {
+        title: 'A “Qilin Star” in Shenzhen',
+        description: 'HOLOFILM named a Qilin Star in Shenzhen’s Guangming District.',
+        image: { src: '/img/factory/line2.webp', alt: 'HOLOFILM Qilin Star recognition in Shenzhen' },
+        tags: ['Company', 'Award'],
+      },
+      {
+        title: '50+ certifications for global markets',
+        description: 'A growing set of certifications and tests for LED display markets worldwide.',
+        image: { src: '/img/factory/line2.webp', alt: 'HOLOFILM production and certification' },
+        tags: ['Quality', 'Certification'],
+      },
+      {
+        title: 'Transparent kiosks at the press centre',
+        description: 'A fleet of transparent LED kiosks delivered to a major press centre.',
+        image: { src: '/img/products/p-series.webp', alt: 'Transparent LED kiosk' },
+        tags: ['Product', 'Kiosk'],
+      },
+      {
+        title: 'Automated production line',
+        description: 'Inside the 12,000 m² factory where chips become finished screens.',
+        image: { src: '/img/factory/line2.webp', alt: 'HOLOFILM automated LED production line' },
+        tags: ['Manufacturing'],
+      },
+      {
+        title: 'On stage, in the spotlight',
+        description: 'Transparent displays bringing digital avatars to life at a live event.',
+        image: { src: '/img/solutions/rental-staging.webp', alt: 'Transparent LED screen on a stage' },
+        tags: ['Stage', 'Event'],
+      },
+    ]}
+  >
+    <Fragment slot="bg"><div class={glowBg}></div></Fragment>
+  </Projects>
+
+  <Brands
+    tagline="In good company"
+    title="Brands we have worked with"
+    variant="marquee"
+    boxed={true}
+    images={[
+      { src: '/img/clients/porsche.webp', alt: 'Porsche' },
+      { src: '/img/clients/bmw.webp', alt: 'BMW' },
+      { src: '/img/clients/panasonic.webp', alt: 'Panasonic' },
+      { src: '/img/clients/adidas.webp', alt: 'Adidas' },
+      { src: '/img/clients/tissot.webp', alt: 'Tissot' },
+      { src: '/img/clients/emirates.webp', alt: 'Emirates' },
+    ]}
+  >
+    <Fragment slot="bg"><div class={glowBg}></div></Fragment>
+  </Brands>
+
+  <CallToAction
+    actions={[{ variant: 'primary', text: 'Work with us', href: '/contact', icon: 'tabler:arrow-right' }]}
+  >
+    <Fragment slot="title">Let's make your glass talk.</Fragment>
+    <Fragment slot="subtitle">From a single window to a whole façade — tell us the project and we will take it from there.</Fragment>
+  </CallToAction>
+</Layout>

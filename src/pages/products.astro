@@ -1,0 +1,106 @@
+﻿---
+import Layout from '~/layouts/PageLayout.astro';
+import PageHero from '~/components/widgets/PageHero.astro';
+import Content from '~/components/widgets/Content.astro';
+import Features from '~/components/widgets/Features.astro';
+import CallToAction from '~/components/widgets/CallToAction.astro';
+
+const metadata = {
+  title: 'Transparent LED Product Series',
+  description:
+    'HOLOFILM product series: A all-in-one screen, M transparent panels, P LED poster, F hanging screen and S rental cabinet.',
+};
+const glowBg = `absolute inset-0 bg-[radial-gradient(60%_50%_at_15%_15%,rgb(14_165_233/0.10),transparent_60%),radial-gradient(50%_50%_at_85%_80%,rgb(34_211_238/0.09),transparent_60%)]`;
+---
+
+<Layout metadata={metadata}>
+  <PageHero
+    tagline="Core products"
+    title="Five series. One <span class='text-cyan-400'>invisible</span> canvas."
+    subtitle="Every series shares the same DNA — high transparency, high brightness and in-house LED chips — wrapped in a different form factor for a different piece of glass."
+  />
+
+  <Content
+    id="a-series"
+    tagline="A Series"
+    title="All-in-One LED Screen"
+    items={[
+      { title: 'Ready out of the box', description: 'A complete transparent display with frame, power and control built in — minimal setup on site.' },
+      { title: 'Ultra-high transparency', description: 'The screen disappears into the glass, leaving the merchandise and daylight fully visible.' },
+      { title: 'HD display quality', description: 'Fine pitch and smooth greyscale keep text sharp and video natural at close range.' },
+    ]}
+    image={{ src: '/img/products/a-series.webp', alt: 'A Series all-in-one transparent LED screen' }}
+    callToAction={{ text: 'Ask about A Series', href: '/contact', variant: 'link' }}
+  >
+    <Fragment slot="bg"><div class={glowBg}></div></Fragment>
+  </Content>
+
+  <Content
+    id="m-series"
+    tagline="M Series"
+    title="LED Screen Panels"
+    isReversed
+    items={[
+      { title: 'Extra transparency · 92–97%', description: 'A transparent substrate keeps sightlines open and buildings bright inside.' },
+      { title: 'Large size, 5,000 nits', description: 'Scale across a curtain wall without losing legibility in daylight.' },
+      { title: 'Independent LED chip', description: 'Our own SCM chip and 16-bit drive deliver consistent, full-colour output.' },
+    ]}
+    image={{ src: '/img/products/m-series.webp', alt: 'M Series transparent LED panel' }}
+    callToAction={{ text: 'Ask about M Series', href: '/contact', variant: 'link' }}
+  >
+    <Fragment slot="bg"><div class={glowBg}></div></Fragment>
+  </Content>
+
+  <Content
+    id="p-series"
+    tagline="P Series"
+    title="LED Poster"
+    items={[
+      { title: 'Slim standing format', description: 'A poster-shaped transparent display for stores, lobbies and event floors.' },
+      { title: 'Plug and play', description: 'Roll it in, power it up, and push content from a phone or media player.' },
+      { title: 'Transparent by design', description: 'The message floats over the space instead of blocking it.' },
+    ]}
+    image={{ src: '/img/products/p-series.webp', alt: 'P Series transparent LED poster' }}
+    callToAction={{ text: 'Ask about P Series', href: '/contact', variant: 'link' }}
+  >
+    <Fragment slot="bg"><div class={glowBg}></div></Fragment>
+  </Content>
+
+  <Content
+    id="f-series"
+    tagline="F Series"
+    title="Hanging LED Screen"
+    isReversed
+    items={[
+      { title: 'Suspended mounting', description: 'Thin cables and a light frame make the screen appear to float in mid-air.' },
+      { title: 'Dual-sided viewing', description: 'Content stays readable from both sides of an atrium or aisle.' },
+      { title: 'Creative shapes', description: 'Configure single panels or a cluster for an installation with presence.' },
+    ]}
+    image={{ src: '/img/products/f-series.webp', alt: 'F Series hanging transparent LED screen' }}
+    callToAction={{ text: 'Ask about F Series', href: '/contact', variant: 'link' }}
+  >
+    <Fragment slot="bg"><div class={glowBg}></div></Fragment>
+  </Content>
+
+  <Content
+    id="s-series"
+    tagline="S Series"
+    title="LED Screen Cabinet"
+    items={[
+      { title: 'Rental-grade build', description: 'A tough cabinet made for repeated setup, transport and fast changeovers.' },
+      { title: 'Fast lock system', description: 'Panels clip together quickly for stages, tours and pop-up installations.' },
+      { title: 'High brightness', description: 'Holds up under show lighting and outdoor events.' },
+    ]}
+    image={{ src: '/img/products/s-series.webp', alt: 'S Series transparent LED rental cabinet' }}
+    callToAction={{ text: 'Ask about S Series', href: '/contact', variant: 'link' }}
+  >
+    <Fragment slot="bg"><div class={glowBg}></div></Fragment>
+  </Content>
+
+  <CallToAction
+    actions={[{ variant: 'primary', text: 'Get a tailored recommendation', href: '/contact', icon: 'tabler:arrow-right' }]}
+  >
+    <Fragment slot="title">Not sure which series fits?</Fragment>
+    <Fragment slot="subtitle">Send us the glass size and the viewing distance. We will spec the pitch, brightness and cabinet for you.</Fragment>
+  </CallToAction>
+</Layout>
